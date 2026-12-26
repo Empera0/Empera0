@@ -3,8 +3,6 @@
 </div>
 —
  
-idgaf
- 
 —
  
     Java / JVM          backend, tooling, plugins
