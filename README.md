@@ -16,8 +16,6 @@ I'm Oğuz, a software developer in Istanbul. I work on AI integrations, automati
 **Frameworks**<br>
 <kbd><img src="symbols/aspnet.svg" width="44" align="absmiddle" alt="">&nbsp;ASP.NET MVC&nbsp;</kbd>
 <kbd><img src="symbols/forms.svg" width="44" align="absmiddle" alt="">&nbsp;Windows Forms&nbsp;</kbd>
-<kbd><img src="symbols/flutter.svg" width="44" align="absmiddle" alt="">&nbsp;Flutter&nbsp;</kbd>
-<kbd><img src="symbols/firebase.svg" width="44" align="absmiddle" alt="">&nbsp;Firebase&nbsp;</kbd>
 
 **Databases**<br>
 <kbd><img src="symbols/mssql.svg" width="44" align="absmiddle" alt="">&nbsp;MSSQL&nbsp;</kbd>
