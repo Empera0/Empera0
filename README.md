@@ -4,16 +4,6 @@ I'm Oğuz, a software developer in Istanbul. I work on AI integrations, automati
 
 <a href="https://github.com/Empera0?tab=repositories"><img src="commits.svg" width="100%" alt="My GitHub contributions of the last twelve months, one stone for each day. The bigger the stone, the busier the day."></a>
 
-| Experience | What I did |
-|:--|:--|
-| KeepItDev | Co-founder, open-source software |
-| Cezeri Textile | Fabric quality, wastage rates, warehouse layout and stock records |
-| RNT23 Jeans | E-commerce: Nebim V3, marketplace integrations, invoices, shipping, customer support |
-| Esports | Referee at more than 20 tournaments, Red Bull Home Ground EMEA among them |
-| Lookink | Mobile developer, Flutter and Firebase |
-| FLO | Information security intern: cyber security, server technologies such as Azure |
-| Accounting office | Intern, wrote a small financial calculator in ASP.NET |
-
 **Code** C++, C#, Java, Python, SQL, HTML, CSS<br>
 **Frameworks** ASP.NET MVC, Windows Forms, Flutter, Firebase<br>
 **Databases** MSSQL, MySQL, PostgreSQL, SQLite<br>
