@@ -1,0 +1,33 @@
+# Draws commits.svg again every morning, so the graph in the README stays up to date.
+name: commits
+
+on:
+  schedule:
+    - cron: '23 4 * * *'  # 07:23 in Istanbul
+  push:
+    branches: [main]
+    paths: [scripts/commits.mjs, scripts/drawing.mjs, .github/workflows/commits.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: commits
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/commits.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # the commit is the bot's, so it does not count as one of mine
+      - run: |
+          git diff --quiet commits.svg && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Draw the commit graph again' commits.svg
+          git push
