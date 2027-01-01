@@ -1,0 +1,38 @@
+# Draws the pictures again when the words in the README change,
+# and every morning, so that the Minesweeper with my commits stays up to date.
+name: pictures
+
+on:
+  push:
+    branches: [main]
+    paths: [README.md, 'scripts/**', .github/workflows/pictures.yml]
+  schedule:
+    - cron: '23 4 * * *'  # 07:23 in Istanbul
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pictures
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: node scripts/draw.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      # If one picture could not be drawn, the run turns red, but the others are still saved.
+      # The commit is the bot's, so it does not count as one of mine.
+      - if: ${{ !cancelled() }}
+        run: |
+          git add pictures
+          git diff --cached --quiet && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Draw the pictures again'
+          git pull --rebase
+          git push
