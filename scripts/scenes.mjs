@@ -2,7 +2,6 @@
 import { C, Grid, picture, widthOf, dice, mix } from './grid.mjs';
 import { BARS, win, raised, button, fade } from './windows.mjs';
 import { DESKTOP, POINTER, cat } from './icons.mjs';
-import { TINY } from './marks.mjs';
 
 const place = (x, y) => `transform:translate(${x}px,${y}px)`;
 const percent = part => `${+(part * 100).toFixed(3)}%`;
@@ -171,23 +170,22 @@ const PLANETS = [
 ];
 
 /** A name in a small yellow box, the way a button told you what it does. */
-function tip(words, mark = null, bold = false) {
-  const left = mark ? 12 : 3, g = new Grid(left + widthOf(words, bold) + 3, 13);
+function tip(words, bold = false) {
+  const g = new Grid(widthOf(words, bold) + 6, 13);
   g.box(0, 0, g.w, 13, C.note).rim(0, 0, g.w, 13, C.black);
-  if (mark) g.paste(TINY[mark], 2, 2);
-  return g.text(words, left, 3, C.black, bold);
+  return g.text(words, 3, 3, C.black, bold);
 }
 
-/** 'My projects as planets. Around a sun called S go: A, B with AI, C. The cat is called D.' */
+/** 'My projects as planets. Around a sun called S go: A, B, C. The cat is called D.' */
 export function solar(words, w) {
   const phone = w < 200, h = phone ? 282 : 236;
   const sunName = words.match(/sun called ([^:.]+?)(?:\s+go)?[:.]/)?.[1] ?? 'Sun', catName = words.match(/cat is called ([^.]+)/)?.[1] ?? 'Cat';
-  const list = (words.match(/go:\s*([^.]*)\./)?.[1] ?? '').split(/,\s*|\s+and\s+(?=[A-Z])/).filter(Boolean).map(entry => ({ name: entry.replace(/ with(?:out)? AI$/i, ''), mark: / with AI$/i.test(entry) ? 'ai' : / without AI$/i.test(entry) ? 'hand' : null }));
+  const list = (words.match(/go:\s*([^.]*)\./)?.[1] ?? '').split(/,\s*|\s+and\s+(?=[A-Z])/).filter(Boolean);
   return {
     least: h,
     draw() {
       const g = new Grid(w, h), r = dice(21), room = win(g, 0, 0, w, h, phone ? 'Solar System' : 'Solar System - my projects', { bar: BARS.page, menu: phone ? ['File', 'View', 'Help'] : ['File', 'View', 'Planets', 'Help'], field: C.night,
-        status: [...(phone ? [] : [{ draw: (x, y) => g.text(`${list.length} planets, 1 sun and 1 cat`, x, y + 1) }]), { width: 82, draw: (x, y) => { g.paste(TINY.ai, x, y); g.text('with AI', x + 11, y + 1); } }, { width: phone ? 73 : 92, draw: (x, y) => { g.paste(TINY.hand, x, y); g.text('without AI', x + 11, y + 1); } }] });
+        status: [{ draw: (x, y) => g.text(`${list.length} planets, 1 sun and 1 cat`, x, y + 1) }] });
       const x0 = room.x + 2, y0 = room.y + 2, iw = room.w - 4, ih = room.h - 4, cx = Math.round(iw / 2), view = phone ? ih - 16 - list.length * 15 : ih, cy = Math.round(view / 2);
       const wide = phone ? [20, 28, 36, 44, 53, 56] : [46, 69, 92, 114, 147, 182], high = phone ? [19, 26, 33, 41, 50, 58] : [22, 31, 39, 46, 56, 66];
       const space = new Grid(iw, ih), glow = new Grid(iw, ih);
@@ -210,10 +208,10 @@ export function solar(words, w) {
       const BEAT = 0.25;
       let css = TWINKLE, moving = '';
       const listed = [];
-      const order = list.map((entry, i) => ({ entry, i })).reverse();
-      for (const { entry, i } of order) {
+      const order = list.map((name, i) => ({ name, i })).reverse();
+      for (const { name, i } of order) {
         const kind = PLANETS[i % PLANETS.length], a = wide[i], b = high[i], around = 2 * Math.PI * Math.sqrt((a * a + b * b) / 2), beats = i > 2 ? 2 : 1;
-        const n = Math.round(around / 1.9), long = n * beats * BEAT, start = [3.6, 0.9, 5.1, 2.3, 3.6, 5.75][i % 6], label = phone ? null : tip(entry.name, entry.mark);
+        const n = Math.round(around / 1.9), long = n * beats * BEAT, start = [3.6, 0.9, 5.1, 2.3, 3.6, 5.75][i % 6], label = phone ? null : tip(name);
         const half = label ? Math.ceil(label.w / 2) : 0, steps = [], shifts = [];
         for (let k = 0; k < n; k++) {
           const t = start - (k / n) * Math.PI * 2, x = Math.round(cx + a * Math.cos(t)), y = Math.round(cy + b * Math.sin(t)), to = Math.max(half + 1, Math.min(iw - half - 1, x)) - x, side = y < cy ? -kind.size - 16 : kind.size + 3;
@@ -234,15 +232,15 @@ export function solar(words, w) {
         moving += `<g class="p${i}">${drawn}${label ? `<g class="q${i}">${label.svg(-half, 0)}</g>` : ''}</g>`;
         if (phone) listed[i] = drawn;
       }
-      const catX = iw - (phone ? 33 : 36), catY = view - 29, catTip = tip(catName, null, true);
+      const catX = iw - (phone ? 33 : 36), catY = view - 29, catTip = tip(catName, true);
       const sunText = new Grid(widthOf(sunName, true) + 4, 13).text(sunName, 2, 2, C.white, true).edge(C.night);
       // on a phone the names do not fit next to the planets, so they stand in a list
       let under = '';
       if (phone) {
         const names = new Grid(iw, ih).box(0, view, iw, ih - view, C.white).box(0, view, iw, 1, C.black);
         raised(names, 0, view + 1, iw, 12).text('My projects', 5, view + 4);
-        list.forEach((entry, i) => names.text(entry.name, 19, view + 18 + i * 15).paste(entry.mark ? TINY[entry.mark] : new Grid(1, 1), iw - 9, view + 17 + i * 15));
-        under = names.svg() + list.map((_, i) => `<svg x="1" y="${view + 14 + i * 15}" width="17" height="15" viewBox="${PLANETS[i % 6].size > 7 ? '-22 -19 44 38' : '-7 -7 17 15'}">${listed[i]}</svg>`).join('');
+        list.forEach((name, i) => names.text(name, 24, view + 18 + i * 15));
+        under = names.svg() + list.map((_, i) => `<svg x="4" y="${view + 14 + i * 15}" width="17" height="15" viewBox="${PLANETS[i % 6].size > 7 ? '-22 -19 44 38' : '-7 -7 17 15'}">${listed[i]}</svg>`).join('');
       }
       const shoot = `<g class="f"><path stroke="#fff" d="M.5 .5h2"/><path stroke="${C.ice}" d="M3.5 -.5h3"/><path stroke="${C.lilac}" d="M7.5 -1.5h4m1 -1h5"/></g>`;
       css += `.f{visibility:hidden;animation:f 13s step-end infinite}@keyframes f{0%{visibility:hidden}60%{visibility:visible;${place(Math.round(iw * 0.72), 12)}}60.8%{${place(Math.round(iw * 0.66), 16)}}61.6%{${place(Math.round(iw * 0.6), 20)}}62.4%{${place(Math.round(iw * 0.54), 24)}}63.2%{visibility:hidden}}`

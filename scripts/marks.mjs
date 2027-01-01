@@ -1,4 +1,4 @@
-// The two symbols: a star for things made with AI, and a hand for things made without it.
+// The two symbols: a star for what I use with AI, and a hand for what I use without it.
 import { C, Grid } from './grid.mjs';
 import { SPARK, HAND } from './icons.mjs';
 

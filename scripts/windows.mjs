@@ -1,7 +1,7 @@
 // The parts every old Windows window was made of: the raised frame, the title bar, the menu, the sunken fields and the buttons.
 import { C, Grid, widthOf, wrap, mix } from './grid.mjs';
 
-/** Title bars. Blue is for what I make myself, pink is for what I make with AI, and the rest is purple. */
+/** Title bars. Blue is for what I use on my own, pink is for what I use with AI, and the rest is purple. */
 export const BARS = {
   hand: [C.navy, '#0b2fa3', '#0f5cba', C.sky],
   ai: ['#ff2e97', '#e03bc0', '#a955ef', '#5f8dff', '#21c7e8'],

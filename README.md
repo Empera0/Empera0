@@ -2,7 +2,6 @@
   The pictures are drawn from the words in the alt="…" texts below.
   Change a word and save: GitHub draws the picture again in about a minute, and the page shows it a few minutes later.
   Delete a line, and that window is gone. Copy a line and give the picture a new name, and there is a new window.
-  For a project, "With AI" or "Without AI" at the end decides which symbol it gets.
 -->
 
 <p align="center">
@@ -46,25 +45,25 @@
 </p>
 
 <p align="center">
-<a href="https://oguzgorencan.com/projects/"><picture><source media="(max-width: 1011px)" srcset="pictures/solar-phone.svg"><img src="pictures/solar.svg" alt="My projects as planets. Around a sun called Storage go: BasisERA with AI, LastCircle with AI, TranslateEra with AI, ImageCompressor with AI, Deadlock BCMA with AI, UnderMaintenancePages without AI. The cat is called Empera."></picture></a>
+<a href="https://oguzgorencan.com/projects/"><picture><source media="(max-width: 1011px)" srcset="pictures/solar-phone.svg"><img src="pictures/solar.svg" alt="My projects as planets. Around a sun called Storage go: BasisERA, LastCircle, TranslateEra, ImageCompressor, Deadlock BCMA, UnderMaintenancePages. The cat is called Empera."></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/Empera0/Deadlock-BCMA"><picture><source media="(max-width: 1011px)" srcset="pictures/projects/deadlock-bcma-phone.svg"><img src="pictures/projects/deadlock-bcma.svg" alt="Deadlock BCMA: Build calculator and match analysis. TypeScript, Rust. With AI."></picture></a>
-<a href="https://github.com/Empera0/LastCircle"><picture><source media="(max-width: 1011px)" srcset="pictures/projects/lastcircle-phone.svg"><img src="pictures/projects/lastcircle.svg" alt="LastCircle: Battle royale for Minecraft. Java. With AI."></picture></a>
-<a href="https://github.com/Empera0/TranslateEra"><picture><source media="(max-width: 1011px)" srcset="pictures/projects/translateera-phone.svg"><img src="pictures/projects/translateera.svg" alt="TranslateEra: Chat translation for Minecraft. Java. With AI."></picture></a>
+<a href="https://github.com/Empera0/Deadlock-BCMA"><picture><source media="(max-width: 1011px)" srcset="pictures/projects/deadlock-bcma-phone.svg"><img src="pictures/projects/deadlock-bcma.svg" alt="Deadlock BCMA: Build calculator and match analysis. TypeScript, Rust."></picture></a>
+<a href="https://github.com/Empera0/LastCircle"><picture><source media="(max-width: 1011px)" srcset="pictures/projects/lastcircle-phone.svg"><img src="pictures/projects/lastcircle.svg" alt="LastCircle: Battle royale for Minecraft. Java."></picture></a>
+<a href="https://github.com/Empera0/TranslateEra"><picture><source media="(max-width: 1011px)" srcset="pictures/projects/translateera-phone.svg"><img src="pictures/projects/translateera.svg" alt="TranslateEra: Chat translation for Minecraft. Java."></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/Empera0/BasisERA"><picture><source media="(max-width: 1011px)" srcset="pictures/projects/basisera-phone.svg"><img src="pictures/projects/basisera.svg" alt="BasisERA: Basic commands for Minecraft servers. Java. With AI."></picture></a>
-<a href="https://github.com/Empera0/ImageCompressor"><picture><source media="(max-width: 1011px)" srcset="pictures/projects/imagecompressor-phone.svg"><img src="pictures/projects/imagecompressor.svg" alt="ImageCompressor: Makes image files smaller. C. With AI."></picture></a>
-<a href="https://oguzgorencan.com/"><picture><source media="(max-width: 1011px)" srcset="pictures/projects/oguzgorencan-com-phone.svg"><img src="pictures/projects/oguzgorencan-com.svg" alt="oguzgorencan.com: My website and blog. Astro, TypeScript. With AI."></picture></a>
+<a href="https://github.com/Empera0/BasisERA"><picture><source media="(max-width: 1011px)" srcset="pictures/projects/basisera-phone.svg"><img src="pictures/projects/basisera.svg" alt="BasisERA: Basic commands for Minecraft servers. Java."></picture></a>
+<a href="https://github.com/Empera0/ImageCompressor"><picture><source media="(max-width: 1011px)" srcset="pictures/projects/imagecompressor-phone.svg"><img src="pictures/projects/imagecompressor.svg" alt="ImageCompressor: Makes image files smaller. C."></picture></a>
+<a href="https://oguzgorencan.com/"><picture><source media="(max-width: 1011px)" srcset="pictures/projects/oguzgorencan-com-phone.svg"><img src="pictures/projects/oguzgorencan-com.svg" alt="oguzgorencan.com: My website and blog. Astro, TypeScript."></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/Empera0/UnderMaintenancePages"><picture><source media="(max-width: 1011px)" srcset="pictures/projects/undermaintenancepages-phone.svg"><img src="pictures/projects/undermaintenancepages.svg" alt="UnderMaintenancePages: Page for a site under maintenance. HTML. Without AI."></picture></a>
-<a href="https://github.com/Empera0/LoginAndRegistrationSystem"><picture><source media="(max-width: 1011px)" srcset="pictures/projects/login-and-registration-phone.svg"><img src="pictures/projects/login-and-registration.svg" alt="Login and registration: Console app with encrypted accounts. C++. Without AI."></picture></a>
-<a href="https://github.com/Empera0/CLearningProjects"><picture><source media="(max-width: 1011px)" srcset="pictures/projects/c-learning-projects-phone.svg"><img src="pictures/projects/c-learning-projects.svg" alt="C learning projects: My exercises while learning. C. Without AI."></picture></a>
+<a href="https://github.com/Empera0/UnderMaintenancePages"><picture><source media="(max-width: 1011px)" srcset="pictures/projects/undermaintenancepages-phone.svg"><img src="pictures/projects/undermaintenancepages.svg" alt="UnderMaintenancePages: Page for a site under maintenance. HTML."></picture></a>
+<a href="https://github.com/Empera0/LoginAndRegistrationSystem"><picture><source media="(max-width: 1011px)" srcset="pictures/projects/login-and-registration-phone.svg"><img src="pictures/projects/login-and-registration.svg" alt="Login and registration: Console app with encrypted accounts. C++."></picture></a>
+<a href="https://github.com/Empera0/CLearningProjects"><picture><source media="(max-width: 1011px)" srcset="pictures/projects/c-learning-projects-phone.svg"><img src="pictures/projects/c-learning-projects.svg" alt="C learning projects: My exercises while learning. C."></picture></a>
 </p>
 
 <p align="center">
