@@ -1,7 +1,7 @@
 // The pictures themselves. Every function gets the words from the README and the width in squares,
 // and answers how high it has to be at least and how to draw it.
 import { C, Grid, picture, widthOf, wrap, dice } from './grid.mjs';
-import { BARS, win, raised, groove, button, icons, fade } from './windows.mjs';
+import { BARS, win, raised, button, icons, fade } from './windows.mjs';
 import { ICONS, SPARK, HAND } from './icons.mjs';
 import { MARKS, TINY } from './marks.mjs';
 import { desktop, solar } from './scenes.mjs';
@@ -80,16 +80,13 @@ function project(words, w, { name: file }) {
   const last = /^with(out)? ai$/i, mark = parts.some(part => /^with ai$/i.test(part)) ? 'ai' : 'hand', [what = '', ...code] = parts.filter(part => !last.test(part));
   const left = 50, room = w - 3 - left - 9, lines = wrap(what, room), codes = code.length ? wrap(code.join(', '), room) : [];
   return {
-    least: 16 + 8 + Math.max(36, lines.length * LINE + 2 + codes.length * LINE) + 5 + 13 + 4 + 3,
+    least: 16 + 8 + Math.max(36, lines.length * LINE + 2 + codes.length * LINE) + 7 + 3,
     draw(h) {
       const g = new Grid(w, h), top = new Grid(w, h);
       win(g, 0, 0, w, h, name, { bar: BARS[mark], signs: ['close'], field: null });
       top.paste(iconFor(name, file), 10, 23).paste(MARKS[mark], 5, 44);
       lines.forEach((line, i) => top.text(line, left, 25 + i * LINE));
       codes.forEach((line, i) => top.text(line, left, 27 + (lines.length + i) * LINE, mark === 'ai' ? C.plum : C.navy));
-      const label = mark === 'ai' ? 'made with AI' : 'made without AI', foot = h - 3 - 4 - 13;
-      groove(g, 4, foot, w - 11, 13);
-      top.paste(TINY[mark], 8, foot + 2).text(label, 20, foot + 3);
       return picture(w, h, words, g.svg() + top.svg());
     },
   };

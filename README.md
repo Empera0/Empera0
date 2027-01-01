@@ -2,7 +2,7 @@
   The pictures are drawn from the words in the alt="…" texts below.
   Change a word and save: GitHub draws the picture again in about a minute, and the page shows it a few minutes later.
   Delete a line, and that window is gone. Copy a line and give the picture a new name, and there is a new window.
-  For a project, the last words say "With AI" or "Without AI".
+  For a project, "With AI" or "Without AI" at the end decides which symbol it gets.
 -->
 
 <p align="center">
@@ -38,7 +38,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(max-width: 1011px)" srcset="pictures/with-ai/code-phone.svg"><img src="pictures/with-ai/code.svg" alt="Code and tools: TypeScript, Rust, React, Tauri, Astro, Blender, PowerShell"></picture>
+<picture><source media="(max-width: 1011px)" srcset="pictures/with-ai/code-phone.svg"><img src="pictures/with-ai/code.svg" alt="Code and tools: TypeScript, Rust, React, Tauri, Astro"></picture>
 </p>
 
 <p align="center">
