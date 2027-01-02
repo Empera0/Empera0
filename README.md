@@ -77,7 +77,7 @@
 </p>
 
 <p align="center">
-<a href="https://www.youtube.com/watch?v=2SPBl2o7qH8"><picture><source media="(max-width: 1011px)" srcset="pictures/videos/hurts-to-let-go-phone.svg"><img src="pictures/videos/hurts-to-let-go.svg" alt="Now playing: hurts to let go. WannaCry fan MV by lily. Song by Ninajirachi and Porter Robinson. 3:56. Watch on YouTube. The screen says EMPERA."></picture></a>
+<a href="https://www.youtube.com/watch?v=2SPBl2o7qH8"><picture><source media="(max-width: 1011px)" srcset="pictures/videos/hurts-to-let-go-phone.svg"><img src="pictures/videos/hurts-to-let-go.svg" alt="Now playing: hurts to let go. WannaCry fan MV by lily. Song by Ninajirachi and Porter Robinson. 3:56. Watch on YouTube. The screen says EMPERA, then plays a silent minute of it."></picture></a>
 </p>
 
 <p align="center">

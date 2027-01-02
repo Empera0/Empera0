@@ -287,7 +287,8 @@ export class Grid {
 export function picture(w, h, name, body, css = '') {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w * 2}" height="${h * 2}" role="img" aria-label="${name.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')}" shape-rendering="crispEdges" fill="none" stroke-linecap="square">`
     + `<style>.d{stroke-linecap:butt;stroke-dasharray:1 1}${css}${css ? '@media(prefers-reduced-motion:reduce){*{animation:none!important}}' : ''}</style>${body}</svg>\n`;
-  if (/NaN|undefined|Infinity/.test(svg)) throw new Error(`a number went wrong in ${name}`);
+  // (the letters of a GIF inside the picture can say anything)
+  if (/NaN|undefined|Infinity/.test(svg.replace(/base64,[^"]*/g, ''))) throw new Error(`a number went wrong in ${name}`);
   return svg;
 }
 

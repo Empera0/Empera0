@@ -1,5 +1,7 @@
 // A window that looks like it plays a video. GitHub does not play videos from other places in a README,
-// so the picture on the screen is drawn here, and a click on the window opens the real video.
+// so the screen shows a silent GIF from the folder clips, and a click on the window opens the real video.
+// A video without a GIF gets a drawn screen: a name and bars that jump to a beat.
+import fs from 'node:fs';
 import { C, Grid, picture, widthOf, wrap, dice, mix } from './grid.mjs';
 import { BARS, win, raised, sunken, button, fade } from './windows.mjs';
 import { percent, stars, shining, TWINKLE } from './scenes.mjs';
@@ -7,15 +9,21 @@ import { percent, stars, shining, TWINKLE } from './scenes.mjs';
 const LINE = 10;
 const times = (n, make) => Array.from({ length: n }, (_, i) => make(i));
 
-/** 'Now playing: title. A sentence. Another one. 3:56. Watch on YouTube. The screen says NAME.' */
+/** 'Now playing: title. A sentence. Another one. 3:56. Watch on YouTube. The screen says NAME, then plays a silent minute of it.' */
 function track(words) {
   const [, label, rest] = words.match(/^(.*?):\s+([\s\S]*)$/) ?? [null, 'Now playing', words], parts = rest.split(/\.\s+|\.$/).map(part => part.trim()).filter(Boolean);
   const length = parts.find(part => /^\d{1,2}:[0-5]\d$/.test(part)), press = parts.find(part => /^watch\b/i.test(part)) ?? 'Watch it';
-  const says = /^the screen says /i, name = parts.find(part => says.test(part))?.replace(says, '') ?? 'EMPERA', [title = '', ...more] = parts.filter(part => part !== length && part !== press && !says.test(part));
+  const says = /^the screen says ([^,]+)/i, name = parts.find(part => says.test(part))?.match(says)[1] ?? 'EMPERA', [title = '', ...more] = parts.filter(part => part !== length && part !== press && !says.test(part));
   return { label, title, more, length, press, name };
 }
 
 // ---------------------------------------------------------------- what is on the screen
+
+/** The GIF with the same name as the picture: 252 x 142 for the wide window, and one with -phone, 127 x 71, for the small one. */
+function clip(file, wide) {
+  const at = new URL(`clips/${file}${wide ? '' : '-phone'}.gif`, import.meta.url);
+  return fs.existsSync(at) ? fs.readFileSync(at).toString('base64') : '';
+}
 
 /** Bars that jump to a beat, and above them a name whose letters go up and down like a wave. */
 function show(w, h, name) {
@@ -93,7 +101,7 @@ function clock(length, x, y) {
   };
 }
 
-export function video(words, w) {
+export function video(words, w, { name: file } = {}) {
   const { label, title, more, length, press, name } = track(words), wide = w > 300, inner = w - 3 - 8, sw = wide ? 252 : inner - 8, sh = Math.round((sw * 9) / 16);
   const top = 29, seek = top + sh + 4 + 4, keys = seek + 8 + 4, end = keys + 15, panel = wide ? { x: 6 + sw + 4 + 4, w: inner + 4 - 2 - (6 + sw + 8) } : { x: 6, w: inner - 4 };
   const rows = [...wrap(title, panel.w - 14, true).map(line => [line, true]), ...more.flatMap(part => wrap(part, panel.w - 14).map(line => [line, false]))], text = rows.length * LINE;
@@ -103,8 +111,10 @@ export function video(words, w) {
       const g = new Grid(w, h), front = new Grid(w, h), say = (words, x, y) => front.text(words, x, y);
       win(g, 0, 0, w, h, 'Media Player', { bar: BARS.page, field: null, menu: wide ? ['File', 'View', 'Play', 'Help'] : ['File', 'Play', 'Help'], status: wide ? [{ draw: (x, y) => say('Click to open the video', x, y + 1) }, { width: 62, draw: (x, y) => say('1 video', x, y + 1) }] : null });
       sunken(g, 6, top, sw + 4, sh + 4, C.night);
-      const screen = show(sw, sh, name);
-      let body = `<svg x="8" y="${top + 2}" width="${sw}" height="${sh}">${screen.body}</svg>`, css = screen.css;
+      const screen = show(sw, sh, name), film = clip(file, wide);
+      // whoever asked for less movement sees the drawn screen, standing still, instead of the GIF
+      const shown = film ? `<g class="n">${screen.body}</g><image class="v" width="${sw}" height="${sh}" preserveAspectRatio="none" href="data:image/gif;base64,${film}"/>` : screen.body;
+      let body = `<svg x="8" y="${top + 2}" width="${sw}" height="${sh}">${shown}</svg>`, css = screen.css + (film ? '.v{image-rendering:pixelated}.n{display:none}@media(prefers-reduced-motion:reduce){.v{display:none}.n{display:inline}}' : '');
 
       // the time line, with a handle that moves two squares at a time
       const long = Math.floor((sw + 4 - 8) / 2) * 2, time = length ? clock(length, 0, 0) : { all: 240, over: 1 };
@@ -124,9 +134,9 @@ export function video(words, w) {
       if (length) {
         const room = widthOf(length) + 12 + widthOf(`/ ${length}`), box = wide ? room + 10 : Math.min(room + 10, 6 + sw + 4 - at);
         sunken(g, at, keys, box, 15, C.black);
-        const shown = clock(length, at + Math.floor((box - room) / 2) + 2, keys + 4);
-        body += shown.body;
-        css += shown.css;
+        const face = clock(length, at + Math.floor((box - room) / 2) + 2, keys + 4);
+        body += face.body;
+        css += face.css;
         at += box + 6;
       }
       // how loud it is
