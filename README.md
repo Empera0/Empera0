@@ -2,6 +2,7 @@
   The pictures are drawn from the words in the alt="…" texts below.
   Change a word and save: GitHub draws the picture again in about a minute, and the page shows it a few minutes later.
   Delete a line, and that window is gone. Copy a line and give the picture a new name, and there is a new window.
+  For another video, change the link and the words of the line with pictures/videos. The clock in it runs as long as the time you write (3:56).
 -->
 
 <p align="center">
@@ -73,6 +74,10 @@
 <p align="center">
 <picture><source media="(max-width: 1011px)" srcset="pictures/speaks-phone.svg"><img src="pictures/speaks.svg" alt="Speaks: Turkish, English, Basic Japanese"></picture>
 <picture><source media="(max-width: 1011px)" srcset="pictures/likes-phone.svg"><img src="pictures/likes.svg" alt="Likes: Games, Chess, Books, Cats, Fishing, Basketball, Writing stories"></picture>
+</p>
+
+<p align="center">
+<a href="https://www.youtube.com/watch?v=2SPBl2o7qH8"><picture><source media="(max-width: 1011px)" srcset="pictures/videos/hurts-to-let-go-phone.svg"><img src="pictures/videos/hurts-to-let-go.svg" alt="Now playing: hurts to let go. WannaCry fan MV by lily. Song by Ninajirachi and Porter Robinson. 3:56. Watch on YouTube. The screen says EMPERA."></picture></a>
 </p>
 
 <p align="center">

@@ -5,6 +5,7 @@ import { BARS, win, raised, button, icons, fade } from './windows.mjs';
 import { ICONS, SPARK, HAND } from './icons.mjs';
 import { MARKS, TINY } from './marks.mjs';
 import { desktop, solar } from './scenes.mjs';
+import { video } from './player.mjs';
 
 const LINE = 10;      // from one line of words to the next
 
@@ -209,4 +210,4 @@ function goodbye(words, w) {
   };
 }
 
-export const KINDS = { desktop, about, symbols, headings: heading, skills, 'with-ai': withAi, studied, solar, projects: project, speaks, likes, links: link, goodbye };
+export const KINDS = { desktop, about, symbols, headings: heading, skills, 'with-ai': withAi, studied, solar, projects: project, videos: video, speaks, likes, links: link, goodbye };

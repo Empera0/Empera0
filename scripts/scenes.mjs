@@ -3,19 +3,19 @@ import { C, Grid, picture, widthOf, dice, mix } from './grid.mjs';
 import { BARS, win, raised, button, fade } from './windows.mjs';
 import { DESKTOP, POINTER, cat } from './icons.mjs';
 
-const place = (x, y) => `transform:translate(${x}px,${y}px)`;
-const percent = part => `${+(part * 100).toFixed(3)}%`;
+export const place = (x, y) => `transform:translate(${x}px,${y}px)`;
+export const percent = part => `${+(part * 100).toFixed(3)}%`;
 
 /** Single squares, as one path. */
 const specks = list => list.map(([x, y]) => `M${x + 0.5} ${y + 0.5}h0`).join('');
 
 /** Stars that go off and on, in three groups so that they do not do it together. */
-function stars(r, n, w, h, free = () => true) {
+export function stars(r, n, w, h, free = () => true) {
   const groups = [[], [], []];
   for (let k = 0; k < n; k++) { const x = r.from(1, w - 2), y = r.from(1, h - 2); if (free(x, y)) groups[k % 3].push([x, y]); }
   return [C.white, C.blush, C.ice].map((colour, i) => `<path class="s${i}" stroke="${colour}" d="${specks(groups[i].filter((_, k) => k % 3 === 0))}"/><path stroke="${colour}" d="${specks(groups[i].filter((_, k) => k % 3))}"/>`).join('');
 }
-const TWINKLE = '.s0{animation:s 5s step-end infinite}.s1{animation:s 7s step-end -2s infinite}.s2{animation:s 6s step-end -4s infinite}@keyframes s{0%{visibility:visible}86%{visibility:hidden}}';
+export const TWINKLE = '.s0{animation:s 5s step-end infinite}.s1{animation:s 7s step-end -2s infinite}.s2{animation:s 6s step-end -4s infinite}@keyframes s{0%{visibility:visible}86%{visibility:hidden}}';
 
 // ---------------------------------------------------------------- the desktop
 
@@ -38,8 +38,8 @@ function palm(g, x, y, tall, lean, colour) {
 }
 
 /** Shining letters with a dark line around them and a pink shadow. */
-function shining(words, times) {
-  const small = new Grid(widthOf(words, true) + 4, 14).text(words, 2, 4, C.white, true), large = times === 3 ? small.tripled() : small.doubled();
+export function shining(words, times) {
+  const small = new Grid(widthOf(words, true) + 4, 14).text(words, 2, 4, C.white, true), large = { 1: () => small, 2: () => small.doubled(), 3: () => small.tripled(), 4: () => small.doubled().doubled() }[times]();
   const top = 4 * times, tall = 7 * times, face = new Grid(large.w + 6, large.h + 6);
   for (let y = 0; y < large.h; y++) for (let x = 0; x < large.w; x++) if (large.at(x, y)) {
     const t = Math.max(0, Math.min(0.999, (y - top) / tall)) * CHROME.length;
